@@ -1,0 +1,73 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageHero } from "@/components/site/PageParts";
+import { ServicesGrid } from "@/components/site/ServicesGrid";
+import { BookingForm } from "@/components/site/BookingForm";
+import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { Reveal } from "@/components/site/Reveal";
+
+export const Route = createFileRoute("/work-with-me")({
+  head: () => ({
+    meta: [
+      { title: "Work With Me — Book the ₹499 Clarity Compass™" },
+      {
+        name: "description",
+        content:
+          "Book the Clarity Compass™ — a 60-minute online session for ₹499 — or explore deeper work: Clarity Breakthrough™, the 21-Day Challenge™, 6 Week Transformation and VIP Mentorship.",
+      },
+      { property: "og:title", content: "Work With Me — The Divine Direction™" },
+      {
+        property: "og:description",
+        content: "One conversation that names the real thing. ₹499 Clarity Compass™.",
+      },
+    ],
+  }),
+  component: WorkWithMe,
+});
+
+function WorkWithMe() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Work with me"
+        title={
+          <>
+            Start with one
+            <span className="block italic gold-text">honest conversation.</span>
+          </>
+        }
+        intro="Every path here begins the same way — with the Clarity Compass™. Sixty minutes to find the root cause and the next right step."
+      />
+
+      <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-10">
+        <ServicesGrid />
+      </section>
+
+      <section id="book" className="border-y border-border/70 bg-card/40">
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Booking</p>
+            <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+              Reserve your Clarity Compass™
+            </h2>
+            <p className="mt-6 text-muted-foreground">
+              Choose a date and time that suits you. You'll receive a confirmation and a short preparation note.
+            </p>
+          </Reveal>
+          <div className="mt-14">
+            <BookingForm />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Questions</p>
+          <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">Before you book.</h2>
+        </Reveal>
+        <div className="mt-14">
+          <FaqAccordion />
+        </div>
+      </section>
+    </>
+  );
+}
