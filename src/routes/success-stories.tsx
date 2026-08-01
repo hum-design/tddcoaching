@@ -18,7 +18,7 @@ export const Route = createFileRoute("/success-stories")({
       { property: "og:description", content: "What changes when the root cause finally becomes visible." },
     ],
   }),
-  component: SuccessStories;
+  component: SuccessStories,
 });
 
 function SuccessStories() {
