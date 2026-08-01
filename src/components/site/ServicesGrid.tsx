@@ -10,7 +10,7 @@ export function ServicesGrid() {
         <Reveal
           key={service.name}
           delay={i * 70}
-          className={service.featured ? "lg:col-span-3" : undefined}
+          className={service.featured ? "lg:col-span-3" : ""}
         >
           <div
             className={`glass-card flex h-full flex-col p-8 sm:p-10 ${
