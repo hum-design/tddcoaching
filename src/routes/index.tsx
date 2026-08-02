@@ -130,8 +130,8 @@ function Home() {
             return (
               <Reveal key={item} delay={i * 60}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <Icon size={18} strokeWidth={1.3} className="shrink-0 text-rose-gold" />
-                  <span className="text-[0.72rem] uppercase leading-snug tracking-[0.14em] text-muted-foreground">
+                  <Icon size={19} strokeWidth={2} className="shrink-0 text-emerald-deep" />
+                  <span className="text-[0.74rem] font-semibold uppercase leading-snug tracking-[0.13em] text-foreground">
                     {item}
                   </span>
                 </div>
