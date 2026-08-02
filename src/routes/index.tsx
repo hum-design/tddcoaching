@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Humaira, The Clarity Coach, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹499 Clarity Compass™.",
+          "Humaira, Clarity Architect, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹499 Clarity Compass™.",
       },
       { property: "og:title", content: "The Divine Direction™ — Living in Purpose." },
       {
@@ -113,7 +113,7 @@ function Home() {
             <span className="pointer-events-none absolute inset-0 -z-10 m-auto block aspect-square w-[86%] rounded-full border border-graphite/15 animate-spin-slow" />
             <img
               src={heroArt}
-              alt="Illustrated portrait of Humaira, The Clarity Coach"
+              alt="Illustrated portrait of Humaira, Clarity Architect"
               width={1104}
               height={1408}
               className="mx-auto w-full max-w-md drop-shadow-[0_30px_60px_rgba(0,0,0,0.08)]"
