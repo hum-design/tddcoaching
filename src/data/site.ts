@@ -4,7 +4,7 @@ export const BRAND = {
   name: "The Divine Direction",
   tagline: "Living in Purpose.",
   founder: "Humaira",
-  role: "The Clarity Coach",
+  role: "Clarity Architect",
   whatsapp: "https://wa.me/919000000000?text=Hi%20Humaira%2C%20I%27d%20like%20to%20book%20the%20Clarity%20Compass",
   email: "hello@thedivinedirection.com",
   instagram: "https://instagram.com",

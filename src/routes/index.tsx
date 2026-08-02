@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Humaira, The Clarity Coach, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹499 Clarity Compass™.",
+          "Humaira, Clarity Architect, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹499 Clarity Compass™.",
       },
       { property: "og:title", content: "The Divine Direction™ — Living in Purpose." },
       {
@@ -79,11 +79,13 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-32 lg:pt-24">
           <div className="animate-rise">
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-3xl font-semibold tracking-tight text-emerald-deep sm:text-4xl">
+              <span className="font-display text-3xl font-bold tracking-tight text-emerald-deep sm:text-4xl">
                 Humaira
               </span>
-              <span className="h-4 w-px bg-graphite/30" />
-              <span className="eyebrow !text-graphite">The Clarity Coach</span>
+              <span className="h-5 w-px bg-graphite/50" />
+              <span className="text-sm font-semibold uppercase tracking-[0.26em] text-graphite sm:text-base">
+                Clarity Architect
+              </span>
             </p>
             <h1 className="mt-7 font-display text-[2.9rem] leading-[1.02] text-foreground sm:text-7xl">
               You don't need more advice.
@@ -111,7 +113,7 @@ function Home() {
             <span className="pointer-events-none absolute inset-0 -z-10 m-auto block aspect-square w-[86%] rounded-full border border-graphite/15 animate-spin-slow" />
             <img
               src={heroArt}
-              alt="Illustrated portrait of Humaira, The Clarity Coach"
+              alt="Illustrated portrait of Humaira, Clarity Architect"
               width={1104}
               height={1408}
               className="mx-auto w-full max-w-md drop-shadow-[0_30px_60px_rgba(0,0,0,0.08)]"
@@ -128,8 +130,8 @@ function Home() {
             return (
               <Reveal key={item} delay={i * 60}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <Icon size={18} strokeWidth={1.3} className="shrink-0 text-rose-gold" />
-                  <span className="text-[0.72rem] uppercase leading-snug tracking-[0.14em] text-muted-foreground">
+                  <Icon size={19} strokeWidth={2} className="shrink-0 text-emerald-deep" />
+                  <span className="text-[0.74rem] font-semibold uppercase leading-snug tracking-[0.13em] text-foreground">
                     {item}
                   </span>
                 </div>
