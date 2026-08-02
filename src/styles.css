@@ -67,31 +67,31 @@
 
   --ivory: oklch(0.983 0.008 95);
   --background: oklch(0.983 0.008 95);
-  --foreground: oklch(0.28 0.035 185);
+  --foreground: oklch(0.21 0.04 190);
 
   --card: oklch(0.995 0.004 95);
-  --card-foreground: oklch(0.28 0.035 185);
+  --card-foreground: oklch(0.21 0.04 190);
   --popover: oklch(0.995 0.004 95);
-  --popover-foreground: oklch(0.28 0.035 185);
+  --popover-foreground: oklch(0.21 0.04 190);
 
   --aqua: oklch(0.74 0.09 192);
   --emerald-deep: oklch(0.36 0.062 186);
   --rose-gold: oklch(0.76 0.075 42);
   --gold: oklch(0.81 0.098 84);
   --blush: oklch(0.93 0.028 20);
-  --graphite: oklch(0.31 0.018 220);
+  --graphite: oklch(0.26 0.02 220);
 
   --primary: oklch(0.36 0.062 186);
   --primary-foreground: oklch(0.983 0.008 95);
   --secondary: oklch(0.95 0.017 190);
   --secondary-foreground: oklch(0.36 0.062 186);
   --muted: oklch(0.955 0.011 95);
-  --muted-foreground: oklch(0.52 0.022 190);
+  --muted-foreground: oklch(0.395 0.028 190);
   --accent: oklch(0.93 0.03 192);
   --accent-foreground: oklch(0.32 0.05 186);
   --destructive: oklch(0.55 0.19 27);
   --destructive-foreground: oklch(0.99 0.005 95);
-  --border: oklch(0.9 0.014 180);
+  --border: oklch(0.86 0.018 180);
   --input: oklch(0.9 0.014 180);
   --ring: oklch(0.74 0.09 192);
 
@@ -108,6 +108,11 @@
     color-mix(in oklab, var(--aqua) 55%, var(--emerald-deep)) 100%
   );
   --gradient-gold: linear-gradient(100deg, var(--rose-gold), var(--gold));
+  --gradient-gold-text: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--rose-gold) 72%, var(--emerald-deep)),
+    color-mix(in oklab, var(--gold) 70%, oklch(0.34 0.06 70))
+  );
   --shadow-soft: 0 24px 60px -32px color-mix(in oklab, var(--emerald-deep) 40%, transparent);
   --shadow-lift: 0 36px 80px -34px color-mix(in oklab, var(--emerald-deep) 52%, transparent);
 }
@@ -219,7 +224,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
   }
@@ -241,10 +246,10 @@
 
 @utility eyebrow {
   font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.34em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--emerald-deep) 62%, var(--muted-foreground));
+  color: var(--emerald-deep);
 }
 
 @utility structured-card {
@@ -324,7 +329,7 @@
 }
 
 @utility gold-text {
-  background-image: var(--gradient-gold);
+  background-image: var(--gradient-gold-text);
   background-clip: text;
   color: transparent;
 }
