@@ -79,11 +79,13 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-32 lg:pt-24">
           <div className="animate-rise">
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-3xl font-semibold tracking-tight text-emerald-deep sm:text-4xl">
+              <span className="font-display text-3xl font-bold tracking-tight text-emerald-deep sm:text-4xl">
                 Humaira
               </span>
-              <span className="h-4 w-px bg-graphite/30" />
-              <span className="eyebrow !text-graphite">The Clarity Coach</span>
+              <span className="h-5 w-px bg-graphite/50" />
+              <span className="text-sm font-semibold uppercase tracking-[0.26em] text-graphite sm:text-base">
+                Clarity Architect
+              </span>
             </p>
             <h1 className="mt-7 font-display text-[2.9rem] leading-[1.02] text-foreground sm:text-7xl">
               You don't need more advice.
