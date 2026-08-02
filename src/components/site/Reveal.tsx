@@ -5,10 +5,12 @@ export function Reveal({
   children,
   delay = 0,
   className = "",
+  from = "up",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  from?: "up" | "left" | "right" | "scale";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -35,13 +37,22 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
+  const hidden =
+    from === "left"
+      ? "translate3d(-38px, 0, 0)"
+      : from === "right"
+        ? "translate3d(38px, 0, 0)"
+        : from === "scale"
+          ? "scale(0.94)"
+          : "translate3d(0, 28px, 0)";
+
   return (
     <div
       ref={ref}
       className={className}
       style={{
         opacity: shown ? 1 : 0,
-        transform: shown ? "translateY(0)" : "translateY(28px)",
+        transform: shown ? "translate3d(0, 0, 0) scale(1)" : hidden,
         transition: `opacity 900ms cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 900ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
       }}
     >

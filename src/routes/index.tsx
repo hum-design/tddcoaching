@@ -4,6 +4,7 @@ import heroArt from "@/assets/humaira-hero.png";
 import floral from "@/assets/floral-accent.png";
 import aboutArt from "@/assets/humaira-about.png";
 import { Reveal } from "@/components/site/Reveal";
+import { FloatingGraphics } from "@/components/site/FloatingGraphics";
 import { ButtonLink } from "@/components/site/ButtonLink";
 import { ClosingCta } from "@/components/site/PageParts";
 import { AudienceGrid, OutcomeGrid, PainGrid } from "@/components/site/Grids";
@@ -74,9 +75,16 @@ function Home() {
           height={1200}
           className="pointer-events-none absolute -left-40 top-10 -z-10 w-[34rem] opacity-30 animate-soft-float"
         />
+        <FloatingGraphics />
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-32 lg:pt-24">
           <div className="animate-rise">
-            <p className="eyebrow">Humaira · The Clarity Coach</p>
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-3xl font-semibold tracking-tight text-emerald-deep sm:text-4xl">
+                Humaira
+              </span>
+              <span className="h-4 w-px bg-graphite/30" />
+              <span className="eyebrow !text-graphite">The Clarity Coach</span>
+            </p>
             <h1 className="mt-7 font-display text-[2.9rem] leading-[1.02] text-foreground sm:text-7xl">
               You don't need more advice.
               <span className="block italic gold-text">You need clarity.</span>
@@ -99,7 +107,8 @@ function Home() {
           </div>
 
           <div className="relative animate-veil">
-            <div className="absolute inset-6 -z-10 rounded-full bg-aqua/20 blur-3xl" />
+            <div className="absolute inset-6 -z-10 rounded-full bg-aqua/20 blur-3xl animate-pulse-ring" />
+            <span className="pointer-events-none absolute inset-0 -z-10 m-auto block aspect-square w-[86%] rounded-full border border-graphite/15 animate-spin-slow" />
             <img
               src={heroArt}
               alt="Illustrated portrait of Humaira, The Clarity Coach"
@@ -141,6 +150,7 @@ function Home() {
 
       {/* WHY PEOPLE STAY STUCK */}
       <section className="relative overflow-hidden border-y border-border/70 bg-card/40">
+        <FloatingGraphics variant="geometric" />
         <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="eyebrow">Why people stay stuck</p>
@@ -152,14 +162,14 @@ function Home() {
           <div className="mt-16 grid gap-6 lg:grid-cols-4">
             {["Clarity creates confidence.", "Confidence creates action.", "Action creates transformation.", "Transformation becomes your life."].map(
               (step, i) => (
-                <Reveal key={step} delay={i * 130}>
-                  <div className="glass-card relative h-full p-8">
+                <Reveal key={step} delay={i * 130} from="scale">
+                  <div className="glass-card structured-card sheen-on-hover relative h-full p-8">
                     <span className="font-display text-5xl text-aqua/40">0{i + 1}</span>
                     <p className="mt-6 font-display text-2xl leading-snug text-foreground">{step}</p>
                     {i < 3 ? (
                       <ArrowRight
                         size={18}
-                        className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-rose-gold lg:block"
+                        className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-rose-gold lg:block animate-soft-float"
                       />
                     ) : null}
                   </div>
@@ -182,8 +192,8 @@ function Home() {
       >
         <div className="grid gap-5 sm:grid-cols-2">
           {PHILOSOPHY.map((row, i) => (
-            <Reveal key={row.me} delay={(i % 2) * 90}>
-              <div className="glass-card h-full p-8">
+            <Reveal key={row.me} delay={(i % 2) * 90} from={i % 2 === 0 ? "left" : "right"}>
+              <div className="glass-card structured-card sheen-on-hover h-full p-8">
                 <p className="text-sm text-muted-foreground line-through decoration-rose-gold/50">{row.them}</p>
                 <div className="hairline my-5" />
                 <p className="font-display text-2xl text-foreground sm:text-3xl">{row.me}</p>
@@ -205,6 +215,7 @@ function Home() {
       {/* HOW I HELP */}
       <section className="relative overflow-hidden border-y border-border/70">
         <div className="veil-bg pointer-events-none absolute inset-0 -z-10 opacity-60" />
+        <FloatingGraphics variant="soft" />
         <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="eyebrow">How I help</p>
@@ -227,7 +238,8 @@ function Home() {
       </Section>
 
       {/* WHY CHOOSE ME */}
-      <section className="border-y border-border/70 bg-card/40">
+      <section className="relative overflow-hidden border-y border-border/70 bg-card/40">
+        <FloatingGraphics variant="geometric" />
         <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
           <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal>
@@ -251,7 +263,7 @@ function Home() {
                 { year: "Workshops", text: "Live experiences designed for insight, not information." },
                 { year: "Master Coach", text: "The standard I hold every session to." },
               ].map((item, i) => (
-                <Reveal key={item.year} delay={i * 60}>
+                <Reveal key={item.year} delay={i * 60} from="right">
                   <div className="group relative pb-9">
                     <span className="absolute -left-[2.28rem] top-1.5 h-2.5 w-2.5 rounded-full bg-rose-gold transition-transform duration-500 group-hover:scale-150" />
                     <p className="font-display text-2xl text-foreground">{item.year}</p>
@@ -277,17 +289,17 @@ function Home() {
       {/* ABOUT TEASER */}
       <section className="border-y border-border/70 bg-card/40">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-10">
-          <Reveal>
+          <Reveal from="left">
             <img
               src={aboutArt}
               alt="Illustration of Humaira reading and reflecting"
               loading="lazy"
               width={1104}
               height={1408}
-              className="mx-auto w-full max-w-sm"
+              className="mx-auto w-full max-w-sm animate-soft-float"
             />
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={120} from="right">
             <p className="eyebrow">About Humaira</p>
             <h2 className="mt-5 font-display text-4xl leading-tight text-foreground sm:text-5xl">
               “I know what it feels like to have every answer except your own.”
@@ -313,8 +325,8 @@ function Home() {
       <Section eyebrow="The journal" title="Essays on clarity.">
         <div className="grid gap-6 lg:grid-cols-3">
           {POSTS.slice(0, 3).map((post, i) => (
-            <Reveal key={post.title} delay={i * 90}>
-              <Link to="/blog" className="glass-card block h-full p-8">
+            <Reveal key={post.title} delay={i * 90} from="scale">
+              <Link to="/blog" className="glass-card structured-card sheen-on-hover block h-full p-8">
                 <p className="text-[0.66rem] uppercase tracking-[0.28em] text-rose-gold">{post.category}</p>
                 <h3 className="mt-5 font-display text-2xl leading-snug text-foreground">{post.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
