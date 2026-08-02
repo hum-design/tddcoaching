@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import floral from "@/assets/floral-accent.png";
 import { Reveal } from "./Reveal";
+import { FloatingGraphics } from "./FloatingGraphics";
 import { ButtonLink } from "./ButtonLink";
 
 export function PageHero({
@@ -15,6 +16,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden">
       <div className="veil-bg pointer-events-none absolute inset-0 -z-10 opacity-70" />
+      <FloatingGraphics />
       <img
         src={floral}
         alt=""
@@ -51,7 +53,15 @@ export function ClosingCta() {
             loading="lazy"
             width={1200}
             height={1200}
-            className="pointer-events-none absolute -bottom-32 -left-24 w-[28rem] opacity-20"
+            className="pointer-events-none absolute -bottom-32 -left-24 w-[28rem] opacity-20 animate-drift-slow"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-primary-foreground/15 animate-spin-slow"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-10 top-10 h-24 w-24 rotate-12 border border-primary-foreground/10 animate-drift-reverse"
           />
           <p className="eyebrow text-primary-foreground/70">The first step</p>
           <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl text-primary-foreground sm:text-6xl">
