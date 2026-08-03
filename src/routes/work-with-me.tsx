@@ -100,7 +100,17 @@ function WorkWithMe() {
         <div className="mt-14">
           <FaqAccordion />
         </div>
+        <Reveal className="mx-auto mt-24 max-w-2xl text-center">
+          <p className="eyebrow">Honest objections</p>
+          <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+            The ones people <span className="italic gold-text">hesitate to ask.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-14">
+          <ObjectionsAccordion />
+        </div>
       </section>
+
     </>
   );
 }
