@@ -234,6 +234,35 @@ function Home() {
         </div>
       </section>
 
+      {/* CLIENT JOURNEY */}
+      <Section
+        eyebrow="The client journey"
+        title="Confusion → Clarity → Confidence → Action → Consistency → Purpose."
+        intro="Six phases. Each one only becomes possible because of the one before it."
+      >
+        <ClientJourney />
+      </Section>
+
+      {/* FIRST 10 MINUTES */}
+      <section className="relative overflow-hidden border-y border-border/70 bg-card/40">
+        <FloatingGraphics variant="geometric" />
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">No mystery</p>
+            <h2 className="mt-5 font-display text-4xl text-foreground sm:text-6xl">
+              What happens in the first 10 minutes?
+            </h2>
+            <p className="mt-6 text-muted-foreground">
+              Coaching sounds vague until someone shows you the room. This is exactly how it begins.
+            </p>
+          </Reveal>
+          <div className="mt-14">
+            <FirstTenMinutes />
+          </div>
+        </div>
+      </section>
+
+
       {/* SERVICES */}
       <Section eyebrow="Work with me" title="Choose your depth." id="services">
         <ServicesGrid />
