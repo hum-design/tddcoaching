@@ -221,3 +221,195 @@ export const POSTS = [
     excerpt: "You cannot affirm your way into certainty. You can only become clear enough to act.",
   },
 ];
+
+export const FIRST_TEN = [
+  {
+    time: "Minute 0 – 2",
+    title: "You arrive as you are",
+    line: "No forms, no performance. Camera on or off. We begin with one question: what made you book this?",
+  },
+  {
+    time: "Minute 2 – 5",
+    title: "I listen for the pattern",
+    line: "You talk. I map. I'm listening for the sentence underneath the story — the one you keep repeating without noticing.",
+  },
+  {
+    time: "Minute 5 – 8",
+    title: "I name what I'm hearing",
+    line: "I reflect the root cause back to you in plain language. Most people go quiet here. That silence is the work starting.",
+  },
+  {
+    time: "Minute 8 – 10",
+    title: "We agree on the real question",
+    line: "By minute ten you know what we're actually solving — and the rest of the hour has a direction.",
+  },
+];
+
+export const DRIFT_TIMELINE = [
+  {
+    stage: "Stage 1",
+    label: "A quiet question",
+    line: "Something feels off. You explain it away as a phase.",
+  },
+  {
+    stage: "Stage 2",
+    label: "Constant overthinking",
+    line: "Small decisions start costing days. You research instead of choosing.",
+  },
+  {
+    stage: "Stage 3",
+    label: "Emotional fatigue",
+    line: "You are tired in a way sleep doesn't touch. Patience thins.",
+  },
+  {
+    stage: "Stage 4",
+    label: "Avoidance and numbing",
+    line: "Busyness, scrolling, over-working — anything but sitting with it.",
+  },
+  {
+    stage: "Stage 5",
+    label: "Chronic stress",
+    line: "The body starts keeping score: sleep, health, temper, relationships.",
+  },
+  {
+    stage: "Stage 6",
+    label: "Identity erosion",
+    line: "You stop recognising yourself. \u201CI'm fine\u201D becomes the whole personality.",
+  },
+];
+
+export const JOURNEY = [
+  { step: "Confusion", line: "Everything feels equally important, so nothing moves." },
+  { step: "Clarity", line: "The root cause becomes visible. The noise drops." },
+  { step: "Confidence", line: "You trust your own judgement again." },
+  { step: "Action", line: "Decisions get made in minutes, not months." },
+  { step: "Consistency", line: "Momentum stops depending on motivation." },
+  { step: "Purpose", line: "Your life and your work finally point the same way." },
+];
+
+export const CASE_STUDIES = [
+  {
+    id: "the-successful-empty-one",
+    title: "Successful on paper, empty inside",
+    who: "Professional, 32 · Product manager",
+    context:
+      "Promoted twice in three years and quietly dreading Monday. Had already tried a career coach and a sabbatical.",
+    intervention:
+      "We traced the ambition back to a childhood agreement about being useful. Separated the identity from the job title, then rebuilt decision criteria from values instead of approval.",
+    outcome:
+      "Stayed in the role, restructured it, and stopped negotiating with resentment. Reported sleeping properly for the first time in two years.",
+    span: "Clarity Compass™ + 6 Week Transformation",
+  },
+  {
+    id: "the-repeating-relationship",
+    title: "The relationship that kept repeating",
+    who: "Woman, 29 · Marketing lead",
+    context:
+      "Three relationships, three identical endings. Believed she 'attracted the wrong people'.",
+    intervention:
+      "Mapped the pattern to an unmet need for being chosen. Worked on early-stage boundary language and the cost of over-functioning.",
+    outcome:
+      "Ended a situationship in week two without a spiral. Described the change as 'I finally saw it before it happened'.",
+    span: "Clarity Breakthrough™",
+  },
+  {
+    id: "the-frozen-graduate",
+    title: "Frozen at the starting line",
+    who: "Young adult, 23 · Recent graduate",
+    context:
+      "Six months post-degree, twelve half-finished applications, paralysed by the fear of choosing wrong.",
+    intervention:
+      "Reframed the decision from permanent to directional. Built a 21-day structure of small, reversible commitments.",
+    outcome: "Accepted a role in week three and stayed. Confidence came after the action, not before it.",
+    span: "21-Day Challenge™",
+  },
+  {
+    id: "the-founder-fog",
+    title: "Founder fog",
+    who: "Business owner, 38 · Service business",
+    context:
+      "Working eleven-hour days, revenue flat, adding new offers every quarter hoping one would land.",
+    intervention:
+      "Diagnosed the scatter as unresolved fear of being visible for one thing. Narrowed to a single offer and a single audience.",
+    outcome: "Cut the offer list from seven to two. Revenue rose while working hours dropped.",
+    span: "VIP Mentorship",
+  },
+  {
+    id: "the-fine-one",
+    title: "Living behind “I'm fine”",
+    who: "Woman, 44 · Educator and mother",
+    context:
+      "Everyone's steady one. Hadn't been asked how she was in years, and had stopped asking herself.",
+    intervention:
+      "Slow identity work: separating role from self, naming the resentment safely, rebuilding a private life that wasn't service.",
+    outcome:
+      "Started saying no without an explanation. Said the biggest change was 'I stopped performing calm and actually got calm.'",
+    span: "6 Week Transformation",
+  },
+];
+
+export const MEDIA = [
+  {
+    type: "Podcast",
+    title: "Clarity before advice",
+    outlet: "Guest episode · placeholder",
+    line: "A long-form conversation on why motivation fails when direction is missing.",
+  },
+  {
+    type: "Workshop",
+    title: "The Root Cause Workshop",
+    outlet: "Corporate & campus · ongoing",
+    line: "A 90-minute live session on decision fatigue and identity-led choices.",
+  },
+  {
+    type: "Interview",
+    title: "From classroom to clarity",
+    outlet: "Feature interview · placeholder",
+    line: "Ten years of teaching, and the moment coaching became the work.",
+  },
+  {
+    type: "Keynote",
+    title: "Living in Purpose",
+    outlet: "Conference stage · placeholder",
+    line: "A talk on purpose as a by-product of clarity, not a destination.",
+  },
+  {
+    type: "Certification",
+    title: "American Board Certified NLP Coach",
+    outlet: "Accreditation",
+    line: "Plus International Certified Life Coach and Trauma Healing Specialist training.",
+  },
+  {
+    type: "Press",
+    title: "Press & features",
+    outlet: "Placeholder",
+    line: "Coverage and mentions will be listed here as they publish.",
+  },
+];
+
+export const OBJECTIONS = [
+  {
+    q: "What if I cry?",
+    a: "Then you cry, and nothing about the session changes. Tears usually arrive at the exact moment something true gets named — they are information, not an interruption. There is no pressure to compose yourself for me.",
+  },
+  {
+    q: "What if I don't know what to talk about?",
+    a: "That is the most common starting point, and it is genuinely fine. You don't need a prepared story. I ask the questions; you only have to answer honestly. Within ten minutes the real subject always surfaces on its own.",
+  },
+  {
+    q: "How is this different from therapy?",
+    a: "Therapy usually works backward to heal the past. Clarity coaching works forward from the present — finding the root cause of the confusion, then designing decisions and identity from it. If therapy is the better first step for you, I will say so plainly.",
+  },
+  {
+    q: "Can one session really help?",
+    a: "One session cannot rebuild a life, but it can end the confusion about what you are actually solving. Most people leave the Clarity Compass™ with the root cause named and one clear next step. Whether you go deeper after that is entirely your choice.",
+  },
+  {
+    q: "What if I've already tried coaching and it didn't work?",
+    a: "Then you probably received advice rather than a diagnosis. Advice fails when it is applied to the wrong problem. We start by identifying the problem correctly, which is why the first ten minutes look nothing like a typical session.",
+  },
+  {
+    q: "Will you tell me what to do?",
+    a: "No. I will show you what is driving the decision, and you will almost always know what to do the moment you can see it clearly. Direction you arrive at yourself is the only kind that lasts.",
+  },
+];
