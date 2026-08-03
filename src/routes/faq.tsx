@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { ObjectionsAccordion } from "@/components/site/ObjectionsAccordion";
+import { FirstTenMinutes } from "@/components/site/FirstTenMinutes";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
