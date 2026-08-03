@@ -4,6 +4,9 @@ import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { BookingForm } from "@/components/site/BookingForm";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { Reveal } from "@/components/site/Reveal";
+import { FirstTenMinutes } from "@/components/site/FirstTenMinutes";
+import { ClientJourney } from "@/components/site/ClientJourney";
+import { ObjectionsAccordion } from "@/components/site/ObjectionsAccordion";
 
 export const Route = createFileRoute("/work-with-me")({
   head: () => ({
