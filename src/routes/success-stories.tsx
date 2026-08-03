@@ -3,6 +3,7 @@ import { Play, Star } from "lucide-react";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { TestimonialCarousel } from "@/components/site/TestimonialCarousel";
 import { Reveal } from "@/components/site/Reveal";
+import { CaseStudyLibrary } from "@/components/site/CaseStudyLibrary";
 import { TESTIMONIALS } from "@/data/site";
 
 export const Route = createFileRoute("/success-stories")({
