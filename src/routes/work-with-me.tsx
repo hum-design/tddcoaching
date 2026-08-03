@@ -42,6 +42,36 @@ function WorkWithMe() {
         <ServicesGrid />
       </section>
 
+      <section className="border-y border-border/70 bg-card/40">
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">No mystery</p>
+            <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+              What happens in the <span className="italic gold-text">first 10 minutes?</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground">
+              Coaching feels vague until someone shows you the room. Here is exactly how a session opens.
+            </p>
+          </Reveal>
+          <div className="mt-14">
+            <FirstTenMinutes />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">The client journey</p>
+          <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+            Confusion to <span className="italic gold-text">purpose.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-14">
+          <ClientJourney />
+        </div>
+      </section>
+
+
       <section id="book" className="border-y border-border/70 bg-card/40">
         <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
           <Reveal className="mx-auto max-w-2xl text-center">
