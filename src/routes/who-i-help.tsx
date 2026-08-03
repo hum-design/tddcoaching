@@ -54,6 +54,39 @@ function WhoIHelp() {
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
         <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Is this you?</p>
+          <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+            How confusion becomes <span className="italic gold-text">chronic stress.</span>
+          </h2>
+          <p className="mt-6 text-muted-foreground">
+            Nobody arrives at burnout suddenly. It happens in stages — and every stage looks reasonable from
+            the inside. See where you currently are.
+          </p>
+        </Reveal>
+        <div className="mt-14">
+          <DriftTimeline />
+        </div>
+      </section>
+
+      <section className="border-y border-border/70 bg-card/40">
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">The client journey</p>
+            <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+              Confusion to <span className="italic gold-text">purpose.</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground">
+              The full arc of the work — each phase makes the next one possible.
+            </p>
+          </Reveal>
+          <div className="mt-14">
+            <ClientJourney />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">What changes</p>
           <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">The clarity you leave with.</h2>
         </Reveal>
@@ -61,6 +94,7 @@ function WhoIHelp() {
           <OutcomeGrid />
         </div>
       </section>
+
 
       <ClosingCta />
       <div className="h-20" />
