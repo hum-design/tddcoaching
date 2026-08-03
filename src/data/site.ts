@@ -17,6 +17,7 @@ export const NAV = [
   { to: "/who-i-help", label: "Who I Help" },
   { to: "/work-with-me", label: "Work With Me" },
   { to: "/success-stories", label: "Success Stories" },
+  { to: "/media", label: "Media" },
   { to: "/resources", label: "Resources" },
   { to: "/blog", label: "Blog" },
   { to: "/faq", label: "FAQ" },
