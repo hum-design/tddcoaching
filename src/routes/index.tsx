@@ -10,6 +10,8 @@ import { ClosingCta } from "@/components/site/PageParts";
 import { AudienceGrid, OutcomeGrid, PainGrid } from "@/components/site/Grids";
 import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { TestimonialCarousel } from "@/components/site/TestimonialCarousel";
+import { ClientJourney } from "@/components/site/ClientJourney";
+import { FirstTenMinutes } from "@/components/site/FirstTenMinutes";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { CREDENTIALS, PHILOSOPHY, POSTS } from "@/data/site";
 
