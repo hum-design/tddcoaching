@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as WhoIHelpRouteImport } from './routes/who-i-help'
@@ -44,6 +45,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/media': typeof MediaRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/who-i-help': typeof WhoIHelpRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/media': typeof MediaRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/who-i-help': typeof WhoIHelpRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/media': typeof MediaRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/who-i-help': typeof WhoIHelpRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/faq'
+    | '/media'
     | '/resources'
     | '/success-stories'
     | '/who-i-help'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/faq'
+    | '/media'
     | '/resources'
     | '/success-stories'
     | '/who-i-help'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/faq'
+    | '/media'
     | '/resources'
     | '/success-stories'
     | '/who-i-help'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  MediaRoute: typeof MediaRoute
   ResourcesRoute: typeof ResourcesRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   WhoIHelpRoute: typeof WhoIHelpRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  MediaRoute: MediaRoute,
   ResourcesRoute: ResourcesRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   WhoIHelpRoute: WhoIHelpRoute,

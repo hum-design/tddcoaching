@@ -3,6 +3,7 @@ import { Play, Star } from "lucide-react";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { TestimonialCarousel } from "@/components/site/TestimonialCarousel";
 import { Reveal } from "@/components/site/Reveal";
+import { CaseStudyLibrary } from "@/components/site/CaseStudyLibrary";
 import { TESTIMONIALS } from "@/data/site";
 
 export const Route = createFileRoute("/success-stories")({
@@ -70,7 +71,26 @@ function SuccessStories() {
         </div>
       </section>
 
+      <section className="border-y border-border/70 bg-card/40">
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Case study library</p>
+            <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">
+              Five stories, <span className="italic gold-text">in full.</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground">
+              Context, intervention and outcome — so you can see how the work actually moves. Names and details
+              are changed; the patterns are not.
+            </p>
+          </Reveal>
+          <div className="mt-14">
+            <CaseStudyLibrary />
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-10">
+
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Video stories</p>
           <h2 className="mt-5 font-display text-4xl text-foreground sm:text-5xl">In their own voice.</h2>
