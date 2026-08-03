@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { AudienceGrid, OutcomeGrid, PainGrid } from "@/components/site/Grids";
 import { Reveal } from "@/components/site/Reveal";
+import { DriftTimeline } from "@/components/site/DriftTimeline";
+import { ClientJourney } from "@/components/site/ClientJourney";
 
 export const Route = createFileRoute("/who-i-help")({
   head: () => ({
