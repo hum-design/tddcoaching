@@ -34,7 +34,39 @@ const field =
 
 function LeadMagnet() {
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (saving) return;
+    setError(null);
+    setSaving(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim().slice(0, 100),
+      email: String(fd.get("email") ?? "").trim().toLowerCase().slice(0, 255),
+      whatsapp: String(fd.get("whatsapp") ?? "").trim().slice(0, 30),
+    };
+
+    if (!payload.name || !payload.email.includes("@") || !payload.whatsapp) {
+      setError("Please add your name, a valid email and your WhatsApp number.");
+      setSaving(false);
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("checklist_signups").insert(payload);
+    setSaving(false);
+    if (dbError) {
+      setError("We couldn't register your request. Please try again in a moment.");
+      return;
+    }
+    setSent(true);
+  }
+
   return (
+
     <Reveal>
       <div className="glass-card grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:items-center">
         <div>
