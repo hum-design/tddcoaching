@@ -85,13 +85,8 @@ export function BookingForm() {
 
   return (
     <Reveal>
-      <form
-        className="glass-card mx-auto max-w-3xl p-8 sm:p-12"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setDone(true);
-        }}
-      >
+      <form className="glass-card mx-auto max-w-3xl p-8 sm:p-12" onSubmit={handleSubmit}>
+
         <p className="eyebrow">Step one · choose a date</p>
         <div className="mt-5 flex gap-3 overflow-x-auto pb-2">
           {days.map((d) => (
