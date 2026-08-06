@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, FileText, Headphones, Video, Check } from "lucide-react";
+import { Download, FileText, Headphones, Video, Check, Loader2 } from "lucide-react";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { RESOURCES } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({
@@ -33,7 +34,39 @@ const field =
 
 function LeadMagnet() {
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (saving) return;
+    setError(null);
+    setSaving(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim().slice(0, 100),
+      email: String(fd.get("email") ?? "").trim().toLowerCase().slice(0, 255),
+      whatsapp: String(fd.get("whatsapp") ?? "").trim().slice(0, 30),
+    };
+
+    if (!payload.name || !payload.email.includes("@") || !payload.whatsapp) {
+      setError("Please add your name, a valid email and your WhatsApp number.");
+      setSaving(false);
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("checklist_signups").insert(payload);
+    setSaving(false);
+    if (dbError) {
+      setError("We couldn't register your request. Please try again in a moment.");
+      return;
+    }
+    setSent(true);
+  }
+
   return (
+
     <Reveal>
       <div className="glass-card grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:items-center">
         <div>
@@ -42,8 +75,8 @@ function LeadMagnet() {
             The Clarity Checklist
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Twelve questions that reveal where your confusion actually begins — not where it shows up. Delivered to
-            your email and WhatsApp instantly.
+            Twelve questions that reveal where your confusion actually begins — not where it shows up. Sent to your
+            email and WhatsApp.
           </p>
         </div>
         {sent ? (
@@ -51,26 +84,26 @@ function LeadMagnet() {
             <span className="inline-grid h-12 w-12 place-items-center rounded-full [background-image:var(--gradient-emerald)]">
               <Check size={20} className="text-primary-foreground" />
             </span>
-            <p className="mt-5 font-display text-2xl text-foreground">It's on its way.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Check your inbox and WhatsApp in a moment.</p>
+            <p className="mt-5 font-display text-2xl text-foreground">Request received.</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              The checklist will reach your inbox and WhatsApp shortly.
+            </p>
           </div>
         ) : (
-          <form
-            className="flex flex-col gap-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
-          >
+          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <input required name="name" placeholder="Your name" className={field} />
             <input required type="email" name="email" placeholder="Email address" className={field} />
             <input required name="whatsapp" placeholder="WhatsApp number" className={field} />
+            {error && <p className="text-sm text-destructive">{error}</p>}
             <button
               type="submit"
-              className="mt-1 inline-flex items-center justify-center rounded-full px-8 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground transition-all duration-500 hover:-translate-y-0.5 [background-image:var(--gradient-gold)]"
+              disabled={saving}
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground transition-all duration-500 hover:-translate-y-0.5 disabled:opacity-60 [background-image:var(--gradient-gold)]"
             >
-              Send me the checklist
+              {saving && <Loader2 size={15} className="animate-spin" />}
+              {saving ? "Sending…" : "Send me the checklist"}
             </button>
+
           </form>
         )}
       </div>

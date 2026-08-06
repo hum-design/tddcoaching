@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { supabase } from "@/integrations/supabase/client";
 
 const TIMES = ["09:00", "11:00", "14:00", "16:30", "19:00", "20:30"];
 
@@ -26,6 +27,41 @@ export function BookingForm() {
   const [date, setDate] = useState(days[0]?.value ?? "");
   const [time, setTime] = useState(TIMES[0]!);
   const [done, setDone] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (saving) return;
+    setError(null);
+    setSaving(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim().slice(0, 100),
+      email: String(fd.get("email") ?? "").trim().toLowerCase().slice(0, 255),
+      whatsapp: String(fd.get("whatsapp") ?? "").trim().slice(0, 30),
+      age_group: String(fd.get("age") ?? "").trim().slice(0, 60) || null,
+      context: String(fd.get("context") ?? "").trim().slice(0, 1000) || null,
+      session_date: date,
+      session_time: time,
+    };
+
+    if (!payload.name || !payload.email.includes("@") || !payload.whatsapp || !payload.session_date) {
+      setError("Please fill in your name, a valid email and your WhatsApp number.");
+      setSaving(false);
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("bookings").insert(payload);
+    setSaving(false);
+    if (dbError) {
+      setError("Something went wrong saving your booking. Please try again or message on WhatsApp.");
+      return;
+    }
+    setDone(true);
+  }
+
 
   if (done) {
     return (
@@ -49,13 +85,8 @@ export function BookingForm() {
 
   return (
     <Reveal>
-      <form
-        className="glass-card mx-auto max-w-3xl p-8 sm:p-12"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setDone(true);
-        }}
-      >
+      <form className="glass-card mx-auto max-w-3xl p-8 sm:p-12" onSubmit={handleSubmit}>
+
         <p className="eyebrow">Step one · choose a date</p>
         <div className="mt-5 flex gap-3 overflow-x-auto pb-2">
           {days.map((d) => (
@@ -105,17 +136,22 @@ export function BookingForm() {
           />
         </div>
 
+        {error && <p className="mt-6 text-sm text-destructive">{error}</p>}
+
         <div className="mt-9 flex flex-wrap items-center justify-between gap-5">
           <p className="text-sm text-muted-foreground">
             Clarity Compass™ · 60 minutes · online · <span className="font-display text-xl gold-text">₹499</span>
           </p>
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] [background-image:var(--gradient-gold)]"
+            disabled={saving}
+            className="inline-flex items-center justify-center gap-2 rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] disabled:opacity-60 [background-image:var(--gradient-gold)]"
           >
-            Confirm my session
+            {saving && <Loader2 size={15} className="animate-spin" />}
+            {saving ? "Reserving…" : "Confirm my session"}
           </button>
         </div>
+
       </form>
     </Reveal>
   );
