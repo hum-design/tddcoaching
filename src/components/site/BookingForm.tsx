@@ -27,6 +27,41 @@ export function BookingForm() {
   const [date, setDate] = useState(days[0]?.value ?? "");
   const [time, setTime] = useState(TIMES[0]!);
   const [done, setDone] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (saving) return;
+    setError(null);
+    setSaving(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim().slice(0, 100),
+      email: String(fd.get("email") ?? "").trim().toLowerCase().slice(0, 255),
+      whatsapp: String(fd.get("whatsapp") ?? "").trim().slice(0, 30),
+      age_group: String(fd.get("age") ?? "").trim().slice(0, 60) || null,
+      context: String(fd.get("context") ?? "").trim().slice(0, 1000) || null,
+      session_date: date,
+      session_time: time,
+    };
+
+    if (!payload.name || !payload.email.includes("@") || !payload.whatsapp || !payload.session_date) {
+      setError("Please fill in your name, a valid email and your WhatsApp number.");
+      setSaving(false);
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("bookings").insert(payload);
+    setSaving(false);
+    if (dbError) {
+      setError("Something went wrong saving your booking. Please try again or message on WhatsApp.");
+      return;
+    }
+    setDone(true);
+  }
+
 
   if (done) {
     return (
