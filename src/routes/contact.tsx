@@ -27,6 +27,39 @@ const field =
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (saving) return;
+    setError(null);
+    setSaving(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim().slice(0, 100),
+      email: String(fd.get("email") ?? "").trim().toLowerCase().slice(0, 255),
+      whatsapp: String(fd.get("whatsapp") ?? "").trim().slice(0, 30) || null,
+      topic: String(fd.get("topic") ?? "").trim().slice(0, 120) || null,
+      message: String(fd.get("message") ?? "").trim().slice(0, 2000),
+    };
+
+    if (!payload.name || !payload.email.includes("@") || !payload.message) {
+      setError("Please add your name, a valid email and a message.");
+      setSaving(false);
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("contact_messages").insert(payload);
+    setSaving(false);
+    if (dbError) {
+      setError("Your message could not be sent. Please try again or reach out on WhatsApp.");
+      return;
+    }
+    setSent(true);
+  }
+
 
   return (
     <>
