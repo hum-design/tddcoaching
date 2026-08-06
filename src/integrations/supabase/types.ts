@@ -14,7 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          age_group: string | null
+          context: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          session_date: string
+          session_time: string
+          status: string
+          whatsapp: string
+        }
+        Insert: {
+          age_group?: string | null
+          context?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          session_date: string
+          session_time: string
+          status?: string
+          whatsapp: string
+        }
+        Update: {
+          age_group?: string | null
+          context?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          session_date?: string
+          session_time?: string
+          status?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      checklist_signups: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          source: string
+          whatsapp: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          source?: string
+          whatsapp: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          source?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          status: string
+          topic: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          status?: string
+          topic?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          status?: string
+          topic?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
