@@ -136,17 +136,22 @@ export function BookingForm() {
           />
         </div>
 
+        {error && <p className="mt-6 text-sm text-destructive">{error}</p>}
+
         <div className="mt-9 flex flex-wrap items-center justify-between gap-5">
           <p className="text-sm text-muted-foreground">
             Clarity Compass™ · 60 minutes · online · <span className="font-display text-xl gold-text">₹499</span>
           </p>
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] [background-image:var(--gradient-gold)]"
+            disabled={saving}
+            className="inline-flex items-center justify-center gap-2 rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] disabled:opacity-60 [background-image:var(--gradient-gold)]"
           >
-            Confirm my session
+            {saving && <Loader2 size={15} className="animate-spin" />}
+            {saving ? "Reserving…" : "Confirm my session"}
           </button>
         </div>
+
       </form>
     </Reveal>
   );
