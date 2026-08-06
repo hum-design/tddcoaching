@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, FileText, Headphones, Video, Check } from "lucide-react";
+import { Download, FileText, Headphones, Video, Check, Loader2 } from "lucide-react";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { RESOURCES } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({
