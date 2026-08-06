@@ -87,13 +87,7 @@ function Contact() {
               </p>
             </div>
           ) : (
-            <form
-              className="glass-card flex flex-col gap-4 p-8 sm:p-12"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-            >
+            <form className="glass-card flex flex-col gap-4 p-8 sm:p-12" onSubmit={handleSubmit}>
               <p className="eyebrow">Write to me</p>
               <div className="mt-2 grid gap-4 sm:grid-cols-2">
                 <input required name="name" placeholder="Full name" className={field} />
@@ -102,12 +96,16 @@ function Contact() {
                 <input name="topic" placeholder="What is this about?" className={field} />
               </div>
               <textarea required name="message" rows={5} placeholder="Where are you right now?" className={field} />
+              {error && <p className="text-sm text-destructive">{error}</p>}
               <button
                 type="submit"
-                className="mt-2 self-start rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground transition-all duration-500 hover:-translate-y-0.5 [background-image:var(--gradient-emerald)]"
+                disabled={saving}
+                className="mt-2 inline-flex items-center gap-2 self-start rounded-full px-9 py-4 text-[0.78rem] uppercase tracking-[0.2em] text-primary-foreground transition-all duration-500 hover:-translate-y-0.5 disabled:opacity-60 [background-image:var(--gradient-emerald)]"
               >
-                Send message
+                {saving && <Loader2 size={15} className="animate-spin" />}
+                {saving ? "Sending…" : "Send message"}
               </button>
+
             </form>
           )}
         </Reveal>
