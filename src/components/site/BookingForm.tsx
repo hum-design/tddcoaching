@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { supabase } from "@/integrations/supabase/client";
 
 const TIMES = ["09:00", "11:00", "14:00", "16:30", "19:00", "20:30"];
 
