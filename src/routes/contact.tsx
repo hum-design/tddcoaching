@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Check, Instagram, Linkedin, Loader2, Mail, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { BRAND } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
