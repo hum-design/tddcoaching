@@ -72,7 +72,7 @@ export function BookingForm() {
           </span>
           <h3 className="mt-7 font-display text-3xl text-foreground">Your seat is held.</h3>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Humaira will confirm your Clarity Compass™ on WhatsApp and email, along with the payment link for ₹499
+            Humaira will confirm your Clarity Compass™ on WhatsApp and email, along with the payment link for ₹999
             and a short preparation note.
           </p>
           <p className="mt-6 text-xs uppercase tracking-[0.22em] text-rose-gold">
@@ -140,7 +140,7 @@ export function BookingForm() {
 
         <div className="mt-9 flex flex-wrap items-center justify-between gap-5">
           <p className="text-sm text-muted-foreground">
-            Clarity Compass™ · 60 minutes · online · <span className="font-display text-xl gold-text">₹499</span>
+            Clarity Compass™ · 60 minutes · online · <span className="font-display text-xl gold-text">₹999</span>
           </p>
           <button
             type="submit"

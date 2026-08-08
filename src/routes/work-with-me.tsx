@@ -11,16 +11,16 @@ import { ObjectionsAccordion } from "@/components/site/ObjectionsAccordion";
 export const Route = createFileRoute("/work-with-me")({
   head: () => ({
     meta: [
-      { title: "Work With Me — Book the ₹499 Clarity Compass™" },
+      { title: "Work With Me — Book the ₹999 Clarity Compass™" },
       {
         name: "description",
         content:
-          "Book the Clarity Compass™ — a 60-minute online session for ₹499 — or explore deeper work: Clarity Breakthrough™, the 21-Day Challenge™, 6 Week Transformation and VIP Mentorship.",
+          "Book the Clarity Compass™ — a 60-minute online session for ₹999 — or explore deeper work: Clarity Breakthrough™, the 21-Day Challenge™, 6 Week Transformation and VIP Mentorship.",
       },
       { property: "og:title", content: "Work With Me — The Divine Direction™" },
       {
         property: "og:description",
-        content: "One conversation that names the real thing. ₹499 Clarity Compass™.",
+        content: "One conversation that names the real thing. ₹999 Clarity Compass™.",
       },
     ],
   }),

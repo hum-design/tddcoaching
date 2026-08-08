@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Uncover the hidden root cause behind confusion, emotional overwhelm, and repeated life patterns. Book the ₹499 Clarity Compass™ with Humaira.",
+          "Uncover the hidden root cause behind confusion, emotional overwhelm, and repeated life patterns. Book the ₹999 Clarity Compass™ with Humaira.",
       },
       { name: "author", content: "Humaira" },
       { property: "og:type", content: "website" },
