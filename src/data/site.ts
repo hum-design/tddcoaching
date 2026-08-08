@@ -186,10 +186,11 @@ export const BLOG_CATEGORIES = [
 
 export const POSTS = [
   {
-    title: "You don't have a discipline problem. You have a clarity problem.",
+    slug: "discipline-problem-clarity-problem",
+    title: "You Don't Have a Discipline Problem. You Have a Clarity Problem.",
     category: "Clarity",
     read: "6 min",
-    excerpt: "Motivation collapses when the destination is blurry. Here is how to tell the difference.",
+    excerpt: "Motivation collapses when the destination is blurry. Here's how to tell the difference.",
   },
   {
     title: "The quiet cost of living behind \u201cI'm fine\u201d",

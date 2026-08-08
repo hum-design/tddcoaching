@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { BLOG_CATEGORIES, POSTS } from "@/data/site";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "The Journal — Essays on Clarity | The Divine Direction™" },
@@ -56,19 +56,32 @@ function Blog() {
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {posts.map((post, i) => (
-            <Reveal key={post.title} delay={(i % 3) * 80}>
-              <article className="glass-card flex h-full flex-col p-8">
+          {posts.map((post, i) => {
+            const slug = (post as { slug?: string }).slug;
+            const card = (
+              <article className="glass-card flex h-full flex-col p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
                 <p className="text-[0.62rem] uppercase tracking-[0.28em] text-rose-gold">{post.category}</p>
                 <h2 className="mt-5 font-display text-2xl leading-snug text-foreground">{post.title}</h2>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                 <p className="mt-auto pt-8 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  {post.read} read
+                  {post.read} read{slug ? " · Read essay →" : ""}
                 </p>
               </article>
-            </Reveal>
-          ))}
+            );
+            return (
+              <Reveal key={post.title} delay={(i % 3) * 80}>
+                {slug ? (
+                  <Link to="/blog/$slug" params={{ slug }} className="block h-full">
+                    {card}
+                  </Link>
+                ) : (
+                  card
+                )}
+              </Reveal>
+            );
+          })}
         </div>
+
 
         {posts.length === 0 ? (
           <p className="mt-16 text-center text-sm text-muted-foreground">
