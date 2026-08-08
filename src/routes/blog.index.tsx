@@ -4,7 +4,7 @@ import { PageHero, ClosingCta } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { BLOG_CATEGORIES, POSTS } from "@/data/site";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "The Journal — Essays on Clarity | The Divine Direction™" },
