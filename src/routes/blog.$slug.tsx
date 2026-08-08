@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { ClosingCta } from "@/components/site/PageParts";
 import { Reveal } from "@/components/site/Reveal";
 import { FloatingGraphics } from "@/components/site/FloatingGraphics";
-import { getArticle } from "@/data/articles";
+import { getArticle, type Article } from "@/data/articles";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function ArticlePage() {
-  const { article } = Route.useLoaderData();
+  const { article } = Route.useLoaderData() as { article: Article };
 
   return (
     <>
