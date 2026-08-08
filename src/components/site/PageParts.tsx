@@ -72,7 +72,7 @@ export function ClosingCta() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <ButtonLink to="/work-with-me" variant="gold" size="lg">
-              Book Your Clarity Compass™ · ₹499
+              Book Your Clarity Compass™ · ₹999
             </ButtonLink>
             <ButtonLink to="/contact" variant="outline" size="lg" className="bg-transparent text-primary-foreground">
               Ask a question first

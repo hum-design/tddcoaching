@@ -85,7 +85,7 @@ export const OUTCOMES = [
 export const SERVICES = [
   {
     name: "Clarity Compass\u2122",
-    price: "\u20B9499",
+    price: "\u20B9999",
     duration: "60 minutes \u00B7 online",
     blurb: "One conversation that names the real thing. You leave with a direction, not a to-do list.",
     featured: true,

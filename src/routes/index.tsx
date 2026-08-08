@@ -22,12 +22,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Humaira, Clarity Architect, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹499 Clarity Compass™.",
+          "Humaira, Clarity Architect, helps you uncover the hidden root cause behind confusion, emotional overwhelm, and repeated patterns. Book the ₹999 Clarity Compass™.",
       },
       { property: "og:title", content: "The Divine Direction™ — Living in Purpose." },
       {
         property: "og:description",
-        content: "Clarity before advice. Book the ₹499 Clarity Compass™ with Humaira.",
+        content: "Clarity before advice. Book the ₹999 Clarity Compass™ with Humaira.",
       },
     ],
   }),
@@ -106,7 +106,7 @@ function Home() {
               </ButtonLink>
             </div>
             <p className="mt-6 text-xs uppercase tracking-[0.24em] text-muted-foreground">
-              60 minutes · online · ₹499
+              60 minutes · online · ₹999
             </p>
           </div>
 
