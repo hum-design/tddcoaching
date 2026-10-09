@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageParts";
 import { ServicesGrid } from "@/components/site/ServicesGrid";
-import { BookingForm } from "@/components/site/BookingForm";
+import { TopmateEmbed } from "@/components/site/TopmateEmbed";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { Reveal } from "@/components/site/Reveal";
 import { FirstTenMinutes } from "@/components/site/FirstTenMinutes";
@@ -83,11 +83,11 @@ function WorkWithMe() {
               Reserve your Clarity Compass™
             </h2>
             <p className="mt-6 text-muted-foreground">
-              Choose a date and time that suits you. You'll receive a confirmation and a short preparation note.
+              Pick a slot that suits you below. You'll receive a confirmation and a short preparation note.
             </p>
           </Reveal>
           <div className="mt-14">
-            <BookingForm />
+            <TopmateEmbed />
           </div>
         </div>
       </section>
