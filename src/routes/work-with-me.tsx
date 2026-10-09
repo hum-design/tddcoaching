@@ -83,11 +83,11 @@ function WorkWithMe() {
               Reserve your Clarity Compass™
             </h2>
             <p className="mt-6 text-muted-foreground">
-              Choose a date and time that suits you. You'll receive a confirmation and a short preparation note.
+              Pick a slot that suits you below. You'll receive a confirmation and a short preparation note.
             </p>
           </Reveal>
           <div className="mt-14">
-            <BookingForm />
+            <TopmateEmbed />
           </div>
         </div>
       </section>
