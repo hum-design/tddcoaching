@@ -8,6 +8,13 @@
       "when": 1795975578574,
       "tag": "0000_constrain_public_booking_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795975934382,
+      "tag": "0001_constrain_public_form_submissions",
+      "breakpoints": true
     }
   ]
 }
