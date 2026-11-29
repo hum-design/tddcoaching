@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Public-facing submission forms may allow anonymous inserts, but grants should expose only submitted fields and row policies should validate their limits. Keep internal state and system metadata server-controlled so visitors can submit requests without editing internal record details.

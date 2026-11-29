@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795975578574,
+      "tag": "0000_constrain_public_booking_submissions",
+      "breakpoints": true
+    }
+  ]
+}
